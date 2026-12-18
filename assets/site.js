@@ -17,7 +17,9 @@
   const items = MEDIA.map((m, i) => ({ ...m, ...(TEXT[m.file] || {}), order: i }))
     .map(m => ({ ...m, t: m.t || m.file.replace(/\.[^.]+$/, "") }));
   const inCat = slug => items.filter(m => m.cats.includes(slug))
-    .sort((a, b) => (b.top ? 1 : 0) - (a.top ? 1 : 0) || a.order - b.order);
+    .sort((a, b) => rank(a) - rank(b) || a.order - b.order);
+  // Featured first: top: 1, 2, 3… sets the exact order; top: true comes after those
+  function rank(m) { return !m.top ? 1e6 : m.top === true ? 1e3 : m.top; }
 
   // hover preview: play a muted loop on top of the poster
   function hoverPreview(el, m) {
