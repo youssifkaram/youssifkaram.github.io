@@ -45,7 +45,7 @@
     catBox.innerHTML = cats.map((c, i) => {
       const list = inCat(c.slug), cover = covers[c.slug];
       return `<a class="cat reveal" href="work/${c.slug}.html" data-slug="${c.slug}">
-        <div class="media">${cover ? `<img src="${posterOf(cover)}" alt="">` : ""}</div>
+        <div class="media">${c.cover ? `<img src="${root}${c.cover}" alt="">` : cover ? `<img src="${posterOf(cover)}" alt="">` : ""}</div>
         <span class="count">${list.length} videos</span>
         <div class="cat-body">
           <div class="cat-num">0${i + 1}</div>
@@ -56,8 +56,9 @@
       </a>`;
     }).join("");
     catBox.querySelectorAll(".cat").forEach(el => {
+      // hover preview only for wide videos: vertical ones get cropped badly in the wide card
       const cover = covers[el.dataset.slug];
-      if (cover) hoverPreview(el, cover);
+      if (cover && cover.w > cover.h) hoverPreview(el, cover);
     });
 
     const reel = items.find(m => m.cats.includes("showreel"));

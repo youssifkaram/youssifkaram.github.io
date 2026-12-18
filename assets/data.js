@@ -5,10 +5,10 @@ const SITE = {
   // fallback image until a video is added to "00 Showreel"
   showreelFallback: "https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/caebe6241223635.Y3JvcCwzMzY3LDI2MzMsMCww.png",
   categories: [
-    { slug: "reels-edit", name: "Reels Edit", short: "Vertical reels with pace, captions and sound", tall: true },
-    { slug: "motion-graphics", name: "Motion Graphics", short: "Explainers, infographics and animated outros" },
-    { slug: "video-editing-ai", name: "Video Editing & AI", short: "AI-driven films, corporate and event edits" },
-    { slug: "social-media-animation", name: "Social Media Animation", short: "Motion posts and campaigns for Gulf brands" },
+    { slug: "reels-edit", cover: "assets/covers/reels-edit.jpg", name: "Reels Edit", short: "Vertical reels with pace, captions and sound", tall: true },
+    { slug: "motion-graphics", cover: "assets/covers/motion-graphics.jpg", name: "Motion Graphics", short: "Explainers, infographics and animated outros" },
+    { slug: "video-editing-ai", cover: "assets/covers/video-editing-ai.jpg", name: "Video Editing & AI", short: "AI-driven films, corporate and event edits" },
+    { slug: "social-media-animation", cover: "assets/covers/social-media-animation.jpg", name: "Social Media Animation", short: "Motion posts and campaigns for Gulf brands" },
   ],
 };
 
