@@ -71,7 +71,7 @@
   if (slug) {
     const c = cats.find(x => x.slug === slug);
     const list = inCat(slug);
-    document.title = `${c.name} | Yousef Karam`;
+    document.title = `${c.name} | Yousef | Video Creator`;
     document.getElementById("cat-title").textContent = c.name;
     document.getElementById("cat-sub").textContent = `${c.short} · ${list.length} videos`;
     document.getElementById("tabs").innerHTML = cats.map(x =>
