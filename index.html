@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#120d0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
 
@@ -60,7 +60,14 @@
     </div>
     <div class="reel reveal" id="reel" role="button" aria-label="Play showreel">
       <img alt="Yousef Karam, Showreel 2026">
-      <div class="play"></div>
+      <div class="play big"></div>
+      <div class="reel-bar" aria-hidden="true">
+        <span class="rb-btn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>Play showreel</span>
+        <span class="rb-track"><i></i></span>
+        <span class="rb-time">0:57</span>
+        <svg class="rb-ico" viewBox="0 0 24 24"><path d="M4 9.5h4l5-4.5v14l-5-4.5H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="rb-hd">HD</span>
+      </div>
     </div>
   </div>
 </section>
@@ -117,6 +124,6 @@
 
 <script src="assets/media.js"></script>
 <script src="assets/data.js"></script>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=3"></script>
 </body>
 </html>

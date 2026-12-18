@@ -66,6 +66,19 @@
     reelBox.querySelector("img").src = reel ? posterOf(reel) : SITE.showreelFallback;
     const playReel = () => reel ? openLB(reel) : openLB(null, "Add your showreel to the 00 Showreel folder");
     reelBox.addEventListener("click", playReel);
+    // muted preview of the showreel on hover, so it reads as a video
+    if (reel && canHover) {
+      let v;
+      reelBox.addEventListener("mouseenter", () => {
+        v = document.createElement("video");
+        Object.assign(v, { muted: true, loop: true, playsInline: true, src: `${root}assets/media/${reel.id}-hover.mp4` });
+        v.className = "reel-vid";
+        v.addEventListener("playing", () => v && v.classList.add("on"), { once: true });
+        reelBox.insertBefore(v, reelBox.querySelector(".play"));
+        v.play().catch(() => {});
+      });
+      reelBox.addEventListener("mouseleave", () => { if (v) { v.pause(); v.remove(); v = null; } });
+    }
     document.getElementById("watch-reel").addEventListener("click", playReel);
   }
 
